@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoastForge — Ship it or get roasted.</title>
+<meta property="og:title" content="RoastForge — Ship it or get roasted.">
+<meta property="og:description" content="Paste any public GitHub repo. Get a roast score, category bars, top fixes, and a share card in seconds. No install. No login.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mglgulyash.github.io/roastforge/">
+<meta name="description" content="Paste any public GitHub repo. Get a roast score, category bars, top fixes, and a share card in seconds. No install. No login.">
+<link rel="stylesheet" href="src/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23161a1f'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="badge">FREE · NO LOGIN · NO INSTALL</div>
+    <h1>Paste a repo.<br><span class="amber">Get roasted.</span></h1>
+    <p class="caption-words" aria-label="Paste. Score. Roast. Fix. Share.">
+      <span>Paste.</span><span>Score.</span><span>Roast.</span><span>Fix.</span><span>Share.</span>
+    </p>
+    <div class="hero-card" aria-hidden="true">
+      <div class="hero-card-top"><span>your/repo</span><span class="example">EXAMPLE</span></div>
+      <div class="hero-score">42<span>/100</span></div>
+      <div class="hero-grade">GRADE D</div>
+      <div class="hero-bars">
+        <div><span>README</span><i style="width:30%"></i><b>30</b></div>
+        <div><span>Community</span><i style="width:8%"></i><b>8</b></div>
+        <div><span>Trust</span><i style="width:45%"></i><b>45</b></div>
+      </div>
+      <p>“No README. Telepathy-based documentation.”</p>
+    </div>
+    <p class="tag">Ship it or get roasted. RoastForge scores any public GitHub repo in seconds — then shows the exact fixes.</p>
+    <form id="roast-form" class="form" autocomplete="off">
+      <input id="repo-input" type="text" inputmode="url" spellcheck="false"
+             placeholder="facebook/react or github.com/owner/repo" aria-label="GitHub repository">
+      <button id="roast-btn" type="submit">ROAST IT</button>
+    </form>
+    <div class="samples" aria-label="Sample repositories">
+      <span>Try:</span>
+      <button type="button" data-repo="facebook/react">facebook/react</button>
+      <button type="button" data-repo="torvalds/linux">torvalds/linux</button>
+      <button type="button" data-repo="sindresorhus/awesome">sindresorhus/awesome</button>
+      <button type="button" data-repo="mglgulyash/pastecut">our own pastecut 😬</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+  </header>
+
+  <section id="result" class="result" hidden>
+    <div class="score-card">
+      <div class="score-left">
+        <div id="score-num" class="score-num">–</div>
+        <div class="score-max">/ 100 · GRADE <span id="score-grade">–</span></div>
+      </div>
+      <div class="score-right">
+        <h2 id="repo-name">owner/repo</h2>
+        <p id="repo-desc" class="repo-desc"></p>
+        <p id="verdict" class="verdict"></p>
+        <div id="repo-meta" class="meta"></div>
+      </div>
+    </div>
+
+    <div id="categories" class="categories"></div>
+
+    <h3 class="section-title">🔥 The roast</h3>
+    <div id="roasts" class="roasts"></div>
+
+    <h3 class="section-title">🛠️ Fix these first</h3>
+    <ol id="fixes" class="fixes"></ol>
+
+    <div class="share-row">
+      <button id="download-card" type="button">⬇ Download share card</button>
+      <button id="copy-result" type="button">📋 Copy result</button>
+      <a id="star-link" class="star" href="https://github.com/mglgulyash/roastforge" target="_blank" rel="noopener">⭐ Star RoastForge</a>
+    </div>
+
+    <details class="why">
+      <summary>Why this score? Every check, shown.</summary>
+      <div id="checks"></div>
+      <p class="fine">Scored from public GitHub data only: README, description, topics, license,
+      stars/forks/watchers, issues, languages, size, and push recency.
+      Community is 30% of the score, README 20%, Code Health 20%, Activity 15%, Trust 15%.
+      It cannot see your code quality, tests, or secret leaks — it roasts what visitors see first.</p>
+    </details>
+  </section>
+
+  <footer>
+    <p>Runs 100% in your browser. No uploads, no token, no tracking.<br>
+    Public repos only · GitHub API rate limits apply</p>
+  </footer>
+</main>
+<canvas id="share-canvas" width="1080" height="1350" hidden></canvas>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
